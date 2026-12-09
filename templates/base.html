@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Глобальное потепление{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{{ url_for('index') }}" class="logo">🌍 ClimateAct</a>
+            <div class="links">
+                <a href="{{ url_for('index') }}">Главная</a>
+                <a href="{{ url_for('facts_list') }}">Все факты</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% if error %}
+            <h1>Ошибка</h1>
+            <p>{{ error }}</p>
+        {% else %}
+            {% block content %}{% endblock %}
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>🌱 Действуй сегодня — сохрани климат для будущего</p>
+    </footer>
+</body>
+</html>

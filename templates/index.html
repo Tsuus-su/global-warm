@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Главная — Глобальное потепление{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Глобальное потепление — это вызов каждому</h1>
+    <p>
+        Средняя температура на Земле растёт, и каждый из нас может повлиять на ситуацию.
+        Узнайте факты и конкретные действия, которые реально снижают выбросы CO₂.
+    </p>
+    <a href="{{ url_for('facts_list') }}" class="btn">Смотреть все факты ({{ total }})</a>
+</section>
+
+<section class="random-fact">
+    <h2>💡 Факт дня</h2>
+    <div class="card fact-card">
+        <span class="category">{{ fact.category }}</span>
+        <h3>{{ fact.title }}</h3>
+        <p><strong>Факт:</strong> {{ fact.fact }}</p>
+        <p class="action"><strong>✅ Что делать:</strong> {{ fact.action }}</p>
+        <p class="impact">Влияние: {{ fact.impact }}</p>
+        <a href="{{ url_for('fact_detail', fact_id=fact.id) }}" class="btn small">Подробнее</a>
+    </div>
+</section>
+{% endblock %}

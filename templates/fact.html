@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ fact.title }} — Глобальное потепление{% endblock %}
+
+{% block content %}
+<article class="fact-detail">
+    <a href="{{ url_for('facts_list') }}" class="back-link">← Ко всем фактам</a>
+
+    <span class="category">{{ fact.category }}</span>
+    <h1>{{ fact.title }}</h1>
+
+    <div class="block fact-block">
+        <h2>📊 Факт</h2>
+        <p>{{ fact.fact }}</p>
+    </div>
+
+    <div class="block action-block">
+        <h2>✅ Полезное действие</h2>
+        <p>{{ fact.action }}</p>
+    </div>
+
+    <p class="impact big">Влияние на снижение выбросов: <strong>{{ fact.impact }}</strong></p>
+</article>
+{% endblock %}

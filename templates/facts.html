@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Все факты — Глобальное потепление{% endblock %}
+
+{% block content %}
+<h1>Факты и полезные действия</h1>
+
+<div class="filters">
+    <a href="{{ url_for('facts_list') }}"
+       class="filter-btn {% if not current_category %}active{% endif %}">Все</a>
+    {% for cat in categories %}
+        <a href="{{ url_for('facts_list', category=cat) }}"
+           class="filter-btn {% if current_category == cat %}active{% endif %}">{{ cat }}</a>
+    {% endfor %}
+</div>
+
+<div class="grid">
+    {% for fact in facts %}
+    <div class="card fact-card">
+        <span class="category">{{ fact.category }}</span>
+        <h3>{{ fact.title }}</h3>
+        <p class="action"><strong>✅ {{ fact.action }}</strong></p>
+        <p class="impact">Влияние: {{ fact.impact }}</p>
+        <a href="{{ url_for('fact_detail', fact_id=fact.id) }}" class="btn small">Подробнее</a>
+    </div>
+    {% else %}
+        <p>По этой категории пока нет фактов.</p>
+    {% endfor %}
+</div>
+{% endblock %}
